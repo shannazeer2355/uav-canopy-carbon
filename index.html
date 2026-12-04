@@ -1,0 +1,447 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Mohammed Shan N</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: interactive academic research portfolio for PhD panels
+   IDEA a canopy height model sheet you can operate: deep canopy green, NDVI lime, CHM red for error
+   PICTURE point cloud in the header; then live instruments: density accuracy explorer, tree-to-carbon calculator, zone explorer
+   COLOUR white / near-black-green night; canopy green leads, NDVI lime supports, CHM red marks error
+   TYPE Manrope 800 display + Inter text
+   LAYOUT header band: statement left, point cloud right; each tool keeps controls and result side by side on a laptop, stacked on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1612);--ink:light-dark(#10211a,#e6efe9);--mute:light-dark(#4d5f56,#9fb3a8);--line:light-dark(#dbe4de,#24352d);--soft:light-dark(#f1f6f2,#13211b);--green:light-dark(#1f6b43,#5fbf86);--deep:#0e2a1f;--lime:light-dark(#6fa52a,#9bd54a);--red:light-dark(#c8312a,#f0645a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3,.disp{font-family:Manrope,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,3.4vw,40px);font-weight:800;max-width:24ch}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--mute);max-width:64ch;margin-top:14px}
+.cap{font-size:13px;color:var(--mute);margin-top:8px}
+.soft{background:var(--soft)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--green);border:1px solid var(--green);border-radius:20px;padding:2px 10px;margin-bottom:14px}
+.top{background:var(--deep);color:#eaf3ed;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem)}
+.top nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-bottom:clamp(28px,4vw,56px)}
+.top nav a{text-decoration:none;color:#b9d3c3}
+.top nav a:hover{color:#fff}
+.top nav b{margin-right:auto;font-family:Manrope,system-ui,sans-serif;font-weight:800;color:#fff}
+.hero{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center}}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:800;color:#fff}
+.hero .role{font-size:clamp(18px,2vw,22px);color:#9bd54a;font-family:Manrope,system-ui,sans-serif;font-weight:700;margin:14px 0 18px}
+.hero p.st{color:#c9dbd0;max-width:54ch;font-size:17px}
+.aff{margin-top:22px;font-size:14px;color:#9fbcae}
+.top .cap{color:#9fbcae}
+.cloud{margin:0 auto;border-radius:6px;overflow:hidden;background:#0b2238;cursor:zoom-in;border:0;padding:0;display:block;width:100%;max-width:520px;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.cloud img{width:100%;height:auto;display:block;transition:transform .6s}
+.cloud:hover img{transform:scale(1.04)}
+.split{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:minmax(0,1fr);margin-top:28px}
+@media(min-width:900px){.split{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.meta{font-size:14px;color:var(--mute);margin:10px 0 0;max-width:70ch}
+.panel{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:20px}
+.band.soft .panel{background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:var(--bg);cursor:pointer;font-size:14px;font-weight:600}
+.chip:hover{border-color:var(--green)}
+.chip[aria-pressed=true],.chip[aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff}
+.chip:focus-visible,.btn:focus-visible,.step:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.chart{border-top:2px solid var(--ink);padding-top:6px;margin-top:16px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.2em;gap:12px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:4px;transition:background .2s,opacity .2s}
+.row:hover{background:var(--soft)}
+.row.dim{opacity:.4}
+.row .k{font-weight:600}
+.row .k small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.track{position:relative;height:26px}
+.bar{position:absolute;left:0;top:3px;height:20px;border-radius:2px;background:var(--green);transition:width .5s}
+.bar.mae{top:9px;height:8px;background:var(--ink);opacity:.35}
+.row.hi .bar:not(.mae){background:var(--red)}
+.v{font-variant-numeric:tabular-nums;font-weight:700;text-align:right;white-space:nowrap}
+.axis{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.2em;gap:12px;font-size:13px;color:var(--mute);padding:6px 6px 0}
+.axis div:nth-child(2){display:flex;justify-content:space-between}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-top:12px}
+.key i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:middle;border-radius:2px}
+.detail h3{margin-bottom:6px}
+.detail .big{font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:clamp(40px,5vw,56px);letter-spacing:-.03em;line-height:1}
+.detail .big small{font-size:18px;color:var(--mute);font-weight:700;margin-left:6px}
+.detail p{font-size:15px;margin-top:10px}
+.detail .impact{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:14px;color:var(--mute)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line);margin-top:clamp(28px,4vw,48px)}
+.figs div{background:var(--bg);padding:16px 14px 16px 0}
+.figs b{display:block;font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.figs span{font-size:14px;color:var(--mute)}
+.calc{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1fr);margin-top:28px}
+@media(min-width:860px){.calc{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.ctl{margin-bottom:20px}
+.ctl label{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:15px;margin-bottom:6px}
+.ctl label output{font-variant-numeric:tabular-nums;color:var(--green);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--green);height:32px}
+select{width:100%;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);font-size:16px}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.res div{background:var(--bg);padding:14px 16px}
+.res b{display:block;font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:clamp(24px,3vw,32px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.res span{font-size:13px;color:var(--mute)}
+.res .main{grid-column:1/-1;background:var(--deep);color:#fff}
+.res .main span{color:#9fbcae}
+.res .main b{color:#9bd54a;font-size:clamp(32px,4vw,44px)}
+.range{position:relative;height:40px;margin-top:16px}
+.range .ln{position:absolute;top:19px;left:0;right:0;height:2px;background:var(--line)}
+.range .band2{position:absolute;top:12px;height:16px;background:color-mix(in srgb,var(--red) 30%,transparent);border-radius:3px;transition:all .3s}
+.range .pt{position:absolute;top:10px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--green);border:3px solid var(--bg);transition:left .3s}
+.eq{font-size:13px;color:var(--mute);margin-top:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.eq code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:28px;position:relative}
+.steps::before{content:"";position:absolute;top:13px;left:14px;right:14px;height:3px;background:var(--line)}
+.step{position:relative;background:none;border:0;padding:0 6px 0 0;text-align:left;cursor:pointer;min-height:44px}
+.step i{display:block;width:28px;height:28px;border-radius:50%;background:var(--bg);border:3px solid var(--green);position:relative;transition:background .2s}
+.step span{display:block;font-size:13px;font-weight:600;margin-top:8px;line-height:1.3;color:var(--mute)}
+.step[aria-selected=true] i{background:var(--green)}
+.step[aria-selected=true] span{color:var(--ink)}
+.stage{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1fr);margin-top:24px}
+@media(min-width:860px){.stage{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start}}
+.stage .num{font-size:14px;color:var(--green);font-weight:700}
+.stage h3{font-size:clamp(22px,2.6vw,28px);margin:6px 0 10px}
+.stage p{color:var(--mute)}
+.stage ul{margin:12px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
+.shot{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;cursor:zoom-in;padding:0;display:block;width:100%}
+.shot img{display:block;width:100%;height:auto}
+.shot.r{background:#0b2238;border-color:#0b2238}
+.tech{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1fr);margin-top:24px}
+@media(min-width:900px){.tech{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}}
+.tech .figcol{display:grid;gap:14px}
+.tech h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:8px}
+.tech p{color:var(--mute);font-size:15px}
+.kv{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
+.kv th{text-align:left;font-weight:600;color:var(--mute);padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.kv td{padding:8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.acc{margin-top:16px}
+.acc div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px;padding:6px 0}
+.acc .t{height:12px;background:var(--line);border-radius:2px;position:relative;overflow:hidden}
+.acc .t i{position:absolute;inset:0 auto 0 0;border-radius:2px}
+.big2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.big2 b{display:block;font-family:Manrope,system-ui,sans-serif;font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.big2 span{font-size:13px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.navbtns{display:flex;gap:8px;margin-top:18px}
+.btn{min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--bg);border-radius:4px;cursor:pointer;font-weight:600;font-size:15px}
+.btn:hover{border-color:var(--green)}
+.rtk{margin-top:16px}
+.prow{display:grid;grid-template-columns:3.4em minmax(0,1fr) 4.4em;gap:10px;align-items:center;padding:3px 0;font-size:13px}
+.prow .t{position:relative;height:14px;background:linear-gradient(var(--line),var(--line)) left center/100% 1px no-repeat}
+.prow .seg{position:absolute;top:6px;height:2px;background:var(--mute);opacity:.5}
+.prow .d{position:absolute;top:1px;width:12px;height:12px;margin-left:-6px;border-radius:50%}
+.prow .v{font-weight:600}
+.zgrid{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1fr);margin-top:20px}
+@media(min-width:900px){.zgrid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.zstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin-top:4px}
+.zstats b{display:block;font-family:Manrope,system-ui,sans-serif;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.zstats span{font-size:13px;color:var(--mute)}
+.zbar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 5.4em;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.zbar .t{height:14px;position:relative}
+.zbar .f{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--green) 40%,transparent);border-radius:2px;transition:width .4s}
+.zbar.on .f{background:var(--green)}
+.zbar.on{font-weight:700}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:24px}
+.gal figure{flex:0 0 auto;scroll-snap-align:start;margin:0;max-width:86vw}
+.gal button{padding:0;border:1px solid var(--line);border-radius:4px;background:#fff;cursor:zoom-in;display:block;overflow:hidden}
+.gal img{height:340px;width:auto;max-width:86vw;object-fit:contain;display:block}
+.gal figcaption{max-width:40ch}
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1400px);max-height:92vh}
+dialog::backdrop{background:rgba(5,15,10,.86)}
+dialog img{max-width:100%;max-height:82vh;display:block;margin:0 auto;border-radius:4px}
+dialog p{color:#e6efe9;text-align:center;margin-top:10px;font-size:14px}
+dialog .x{position:absolute;top:8px;right:8px;min-height:44px;min-width:44px;border:0;border-radius:22px;background:rgba(0,0,0,.6);color:#fff;font-size:22px;cursor:pointer}
+.cols{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:repeat(auto-fit,minmax(16em,1fr));margin-top:28px}
+.cols h3{margin-bottom:8px}
+.cols p,.cols li{font-size:15px;color:var(--mute)}
+.cols ul{margin:0;padding-left:18px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tools span{font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+footer{background:var(--deep);color:#c9dbd0}
+footer h2{color:#fff}
+footer p{max-width:60ch;margin-top:12px}
+@media(max-width:720px){.steps{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}.steps::before{display:none}}
+@media(max-width:600px){.row,.axis{grid-template-columns:6.6em minmax(0,1fr) 4.2em;gap:8px}.gal img{height:240px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="band top">
+  <div class="wrap">
+    <nav><b>Mohammed Shan N</b><a href="#research">Research</a><a href="#calculator">Calculator</a><a href="#method">Method</a><a href="#techniques">Techniques</a><a href="#zones">Zones</a><a href="#maps">Maps</a><a href="#next">Next</a></nav>
+    <div class="hero">
+      <div>
+        <h1>Mohammed Shan N</h1>
+        <p class="role">UAV photogrammetry for forest structure and carbon</p>
+        <p class="st">I measure trees from the air. My research tests where low-cost RTK drone photogrammetry can replace LiDAR for canopy height, biomass and carbon, and where it breaks down. My current work extends the same point clouds to tree volume estimation.</p>
+        <p class="aff">Central University of Punjab, Bathinda, India · working with Sushant Sharma and Dr. Pritam Chand</p>
+      </div>
+      <button class="cloud" type="button" data-zoom="pointcloud.jpg" data-cap="Dense SfM point cloud of the campus"><img src="pointcloud.jpg" alt="Photogrammetric dense point cloud of the Central University of Punjab campus"></button>
+    </div>
+    <p class="cap">Dense SfM point cloud of the 500-acre campus, reconstructed from 3,821 RTK-tagged images. Click any figure to enlarge.</p>
+  </div>
+</header>
+
+<section class="band" id="research">
+  <div class="wrap">
+    <span class="tag">Featured study</span>
+    <h2>Drone height error grows more than fourfold from sparse to dense canopy</h2>
+    <p class="meta"><em>Density-Dependent Accuracy of UAV Photogrammetric Canopy Height Estimation and its Implications for Carbon Stock Assessment in a Semi-Arid Campus Landscape.</em> Mohammed Shan N, Sushant Sharma and Dr. Pritam Chand. Manuscript prepared for the <em>International Journal of Remote Sensing</em>.</p>
+    <div class="split">
+      <div>
+        <div class="chips" id="dchips" role="group" aria-label="Density class"></div>
+        <div class="chart" id="rmse"></div>
+        <div class="axis"><div></div><div><span>0 m</span><span>1 m</span><span>2 m</span><span>2.5 m</span></div><div></div></div>
+        <div class="key"><span><i style="background:var(--green)"></i>RMSE, sparse to moderate</span><span><i style="background:var(--red)"></i>RMSE, dense canopy</span><span><i style="background:var(--ink);opacity:.35;height:6px"></i>MAE</span></div>
+        <p class="cap">UAV canopy height vs laser distance meter heights, 25 trees stratified by NDVI density class. Select a class to explore it.</p>
+      </div>
+      <div class="panel detail" id="ddetail" aria-live="polite"></div>
+    </div>
+    <div class="figs">
+      <div><b>3,821</b><span>images, multi-view nadir + oblique</span></div>
+      <div><b>4.58 cm</b><span>mean ground sampling distance</span></div>
+      <div><b>0.20 m</b><span>RTK vertical error vs DGPS</span></div>
+      <div><b>1,604</b><span>trees segmented automatically</span></div>
+      <div><b>220 t</b><span>above-ground carbon, 3 zones</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="calculator">
+  <div class="wrap">
+    <span class="tag">Try it</span>
+    <h2>From a drone-measured tree to tonnes of carbon</h2>
+    <p class="lead">The study's equation chain, live. Set a tree's UAV height and crown diameter, pick a species, then see how the height error of each canopy class spreads into the carbon estimate.</p>
+    <div class="calc">
+      <div class="panel">
+        <div class="ctl"><label for="h">Tree height (H) <output id="ho"></output></label><input type="range" id="h" min="3" max="25" step="0.1" value="13.75"></div>
+        <div class="ctl"><label for="cd">Crown diameter (CD) <output id="cdo"></output></label><input type="range" id="cd" min="1" max="16" step="0.1" value="10.8"></div>
+        <div class="ctl"><label for="sp">Species wood density (ρ)</label><select id="sp"></select></div>
+        <div class="ctl" style="margin-bottom:0"><label>Canopy class of the tree</label><div class="chips" id="cchips" role="group" aria-label="Canopy class for height error"></div></div>
+        <div class="chips" style="margin-top:18px"><button class="btn" type="button" data-pre="1">Zone 1 mean tree</button><button class="btn" type="button" data-pre="2">Zone 2 mean tree</button><button class="btn" type="button" data-pre="3">Zone 3 mean tree</button></div>
+      </div>
+      <div>
+        <div class="res">
+          <div class="main"><span>Carbon stored in this tree</span><b id="rc"></b><span id="rcr"></span></div>
+          <div><span>DBH, estimated</span><b id="rd"></b></div>
+          <div><span>Above-ground biomass</span><b id="ra"></b></div>
+          <div><span>CO₂ equivalent</span><b id="rco"></b></div>
+          <div><span>Height error applied</span><b id="re"></b></div>
+        </div>
+        <div class="range" aria-hidden="true"><div class="ln"></div><div class="band2" id="rband"></div><div class="pt" id="rpt"></div></div>
+        <p class="cap" id="rnote"></p>
+        <p class="eq">DBH: <code>D = 0.557 (H × CD)^0.809 × e^(0.056²/2)</code> Jucker et al. (2017) · AGB: <code>0.0673 (ρ D² H)^0.976</code> Chave et al. (2014) · C = 0.5 AGB · CO₂e = 3.67 C</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="method">
+  <div class="wrap">
+    <h2>A LiDAR-style pipeline run on photogrammetric point clouds</h2>
+    <p class="lead">DJI Mavic 3E at 100 m AGL, 85% front and 75% side overlap, flown 5–7 May 2025. Step through the workflow.</p>
+    <div class="steps" id="steps" role="tablist" aria-label="Workflow steps"></div>
+    <div class="stage" id="stage"></div>
+    <div class="navbtns"><button class="btn" type="button" id="sprev">Previous step</button><button class="btn" type="button" id="snext">Next step</button></div>
+  </div>
+</section>
+
+<section class="band soft" id="techniques">
+  <div class="wrap">
+    <span class="tag">Point-cloud techniques</span>
+    <h2>From millions of points to individual trees</h2>
+    <p class="lead">The core of the method: LiDAR-grade classification and segmentation tools applied to a photogrammetric cloud. Choose a technique to see its result and settings.</p>
+    <div class="chips" id="tchips" role="tablist" aria-label="Technique" style="margin-top:22px"></div>
+    <div class="tech" id="tech"></div>
+  </div>
+</section>
+
+<section class="band" id="zones">
+  <div class="wrap">
+    <h2>Fewer, bigger trees held the most carbon</h2>
+    <p class="lead">The Botanical Garden had less than half the trees of the Academic Area but stored more carbon, because DBH enters the biomass equation squared. Pick a zone, then move the wood density across the campus species range.</p>
+    <div class="chips" id="zchips" role="tablist" aria-label="Study zone" style="margin-top:22px"></div>
+    <div class="zgrid">
+      <button class="shot" type="button" id="zimgb"><img id="zimg" alt=""></button>
+      <div>
+        <div class="zstats" id="zstats"></div>
+        <div class="ctl" style="margin-top:22px"><label for="rho">Wood density (ρ) <output id="rhoo"></output></label><input type="range" id="rho" min="0.44" max="0.83" step="0.01" value="0.6"></div>
+        <div id="zbars"></div>
+        <p class="cap" id="znote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="maps">
+  <div class="wrap">
+    <h2>Maps and figures</h2>
+    <div class="gal" id="gal"></div>
+    <div class="navbtns"><button class="btn" type="button" id="gprev" aria-label="Previous figure">Previous</button><button class="btn" type="button" id="gnext" aria-label="Next figure">Next</button></div>
+  </div>
+</section>
+
+<section class="band" id="next">
+  <div class="wrap">
+    <span class="tag">In progress</span>
+    <h2>Next: tree volume from the same point clouds</h2>
+    <div class="cols">
+      <div><h3>Volume estimation</h3><p>Extending the segmented trees from this study to estimate tree and stem volume, linking point-cloud structure to timber and biomass volume.</p></div>
+      <div><h3>Broader UAV applications</h3><p>Bringing canopy height, carbon and volume together as one low-cost UAV workflow for monitoring trees in semi-arid and urban landscapes.</p></div>
+      <div><h3>Open questions</h3><ul><li>Can better sub-canopy ground recovery fix dense-stand error?</li><li>How far does height error propagate into volume?</li><li>When is LiDAR fusion worth the cost?</li></ul></div>
+    </div>
+    <h3 style="margin-top:clamp(32px,5vw,56px)">Skills and tools</h3>
+    <div class="cols" style="margin-top:14px">
+      <div><p><b>Field:</b> RTK UAV flight planning, multi-view capture, DGPS ground control and topographic survey, laser distance meter heights.</p></div>
+      <div><p><b>Point clouds:</b> SfM photogrammetry, CANUPO classification, DTM/DSM/CHM, DEM-of-difference checks, individual tree segmentation.</p></div>
+      <div><p><b>Analysis:</b> allometric biomass and carbon, Monte Carlo uncertainty, NDVI stratification, RMSE/MAE validation.</p></div>
+    </div>
+    <div class="tools"><span>DJI Mavic 3E RTK</span><span>Trimble DGPS</span><span>Pix4Dmapper</span><span>CloudCompare</span><span>ArcGIS Pro</span><span>CANUPO</span><span>TreeIso</span><span>PlanetScope NDVI</span></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <h2>Open to PhD opportunities in UAV and forest remote sensing</h2>
+    <p>Mohammed Shan N · Central University of Punjab, Bathinda, Punjab, India.</p>
+  </div>
+</footer>
+
+<dialog id="lb"><button class="x" type="button" id="lbx" aria-label="Close">×</button><img id="lbimg" alt=""><p id="lbcap"></p></dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=(n,d=1)=>n.toLocaleString('en',{minimumFractionDigits:d,maximumFractionDigits:d});
+/* lightbox */
+const lb=$('lb');
+const zoom=(src,cap)=>{$('lbimg').src=src;$('lbimg').alt=cap;$('lbcap').textContent=cap;try{lb.showModal()}catch(e){}};
+$('lbx').onclick=()=>lb.close();
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(b)zoom(b.dataset.zoom,b.dataset.cap||'')});
+
+/* density explorer */
+const D=[
+ {k:'Sparse',n:7,r:.48,m:.46,nd:'NDVI < 0.3',look:'Bare ground, isolated shrubs and single trees.',why:'Ground is visible all around each tree, so the terrain model is solid and tie points match easily.'},
+ {k:'Less dense',n:4,r:.74,m:.73,nd:'NDVI 0.3–0.5',look:'Scattered trees with moderate shrub cover.',why:'Partial occlusion begins: some ground under crowns must be filled in from nearby gaps.'},
+ {k:'Dense',n:9,r:2.17,m:2.00,nd:'NDVI 0.5–0.7',look:'Clustered trees with overlapping crowns.',why:'Few ground points survive under closed crowns, so the DTM is interpolated and crown tops merge. Heights are systematically underestimated.'},
+ {k:'Very dense',n:5,r:1.51,m:1.24,nd:'NDVI > 0.7',look:'Thick, continuous tree stands.',why:'Still well above the sparse classes. The dip below Dense is likely sampling variance with only 5 trees.'}];
+let dSel=2;
+const carbonOf=(H,CD,rho)=>{const Dm=.557*Math.pow(H*CD,.809)*Math.exp(.056**2/2);const agb=.0673*Math.pow(rho*Dm*Dm*H,.976);return{D:Dm,agb,c:agb/2}};
+const drawD=()=>{
+ $('dchips').innerHTML=D.map((d,i)=>`<button class="chip" type="button" data-d="${i}" aria-pressed="${i===dSel}">${d.k}</button>`).join('');
+ $('rmse').innerHTML=D.map((d,i)=>`<div class="row${d.r>1?' hi':''}${i===dSel?'':' dim'}" data-d="${i}"><div class="k">${d.k}<small>n = ${d.n}</small></div><div class="track"><div class="bar" style="width:${d.r/2.5*100}%"></div><div class="bar mae" style="width:${d.m/2.5*100}%"></div></div><div class="v">${d.r.toFixed(2)} m</div></div>`).join('');
+ const d=D[dSel];const t=carbonOf(13.75,10.82,.6),t2=carbonOf(13.75+d.r,10.82,.6);const pct=(t2.c/t.c-1)*100;
+ $('ddetail').innerHTML=`<h3>${d.k} canopy · ${d.nd}</h3><div class="big">${d.r.toFixed(2)}<small>m RMSE</small></div><p class="cap">MAE ${d.m.toFixed(2)} m · ${d.n} validation trees</p><p><b>What it looks like.</b> ${d.look}</p><p><b>Why the error.</b> ${d.why}</p><div class="impact">For a typical Botanical Garden tree, a ${d.r.toFixed(2)} m height error shifts its carbon estimate by about <b>${fmt(pct,0)}%</b>.</div>`;
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b&&(b.closest('#dchips')||b.closest('#rmse'))){dSel=+b.dataset.d;drawD()}});
+drawD();
+
+/* calculator */
+const SP=[['Study mean (all trees)',.6],['Banyan · Ficus benghalensis',.49],['Peepal · Ficus religiosa',.44],['Kikkar · Acacia nilotica',.72],['Shisham · Dalbergia sissoo',.68],['Neem · Azadirachta indica',.64],['Safeda · Eucalyptus tereticornis',.83]];
+$('sp').innerHTML=SP.map((s,i)=>`<option value="${i}">${s[0]} (${s[1].toFixed(2)} g cm⁻³)</option>`).join('');
+let cSel=0;
+const calc=()=>{
+ const H=+$('h').value,CD=+$('cd').value,rho=SP[+$('sp').value][1],r=D[cSel].r;
+ $('ho').textContent=H.toFixed(1)+' m';$('cdo').textContent=CD.toFixed(1)+' m';
+ $('cchips').innerHTML=D.map((d,i)=>`<button class="chip" type="button" data-c="${i}" aria-pressed="${i===cSel}">${d.k} ±${d.r.toFixed(2)} m</button>`).join('');
+ const t=carbonOf(H,CD,rho),lo=carbonOf(Math.max(H-r,1),CD,rho),hi=carbonOf(H+r,CD,rho);
+ $('rc').textContent=fmt(t.c,0)+' kg C';
+ $('rcr').textContent=`Range ${fmt(lo.c,0)}–${fmt(hi.c,0)} kg with ${D[cSel].k.toLowerCase()} canopy height error`;
+ $('rd').textContent=fmt(t.D,1)+' cm';$('ra').textContent=fmt(t.agb,0)+' kg';$('rco').textContent=fmt(t.c*3.67,0)+' kg';$('re').textContent='±'+r.toFixed(2)+' m';
+ const mx=hi.c*1.15;$('rband').style.left=lo.c/mx*100+'%';$('rband').style.width=(hi.c-lo.c)/mx*100+'%';$('rpt').style.left=t.c/mx*100+'%';
+ $('rnote').textContent=`The shaded band is the carbon range from ${fmt(lo.c,0)} to ${fmt(hi.c,0)} kg: ${fmt((hi.c-lo.c)/t.c*100,0)}% of the estimate comes from height uncertainty alone.`;
+};
+['h','cd','sp'].forEach(i=>$(i).addEventListener('input',calc));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cSel=+b.dataset.c;calc()}
+ const p=e.target.closest('[data-pre]');if(p){const z={1:[12.6,6.84],2:[15.17,6.38],3:[13.75,10.82]}[p.dataset.pre];$('h').value=z[0];$('cd').value=z[1];$('sp').value=0;calc()}});
+calc();
+
+/* workflow stepper */
+const ST=[
+ ['RTK multi-view flights','Three flights with nadir and oblique views so crown edges are seen from several angles. Trimble base station corrections fed the drone’s RTK module.',['100 m AGL, 85% / 75% overlap','Clear, low-wind pre-monsoon days (4–12 km/h)','Non-RTK flight flown too, for comparison'],'zones.jpg','Study zones within the campus'],
+ ['SfM reconstruction','Pix4Dmapper aligned and densified 3,821 calibrated images into a dense point cloud of the campus.',['Mean GSD 4.58 cm/pixel','Mean reprojection error 0.155 px','~74,000 key points per image'],'pointcloud.jpg','Merged dense point cloud',1],
+ ['Vertical accuracy check','RTK and non-RTK elevation models were checked against 17 DGPS control points and a ~9,000-point topographic survey.',['RTK: 0.06–0.40 m from DGPS','Non-RTK: 4.59–6.13 m offset','RTK surface used for all heights'],'dod.jpg','DEM of difference, UAV vs GNSS'],
+ ['Ground classification','CANUPO separated ground from vegetation and buildings using multi-scale geometry (0.1–1.0 m).',['Balanced accuracy 0.913','Fisher discriminant ratio 3.18','Errors concentrated at shrub–ground transition'],'canupo-cloud.jpg','CANUPO output: red ground, green vegetation, blue unclassified',1],
+ ['DTM, DSM, CHM','The DTM was interpolated from ground points, the DSM from the full cloud, and CHM = DSM − DTM.',['Circular mean filter to remove noise','2 m height threshold for trees','Built for each of the three zones'],'chm-zone1.jpg','DTM, DSM and CHM, Zone 1'],
+ ['Tree segmentation','TreeIso and Connected Components isolated individual trees; local maxima located treetops.',['1,604 trees detected','978 in Zone 1, 150 in Zone 2, 476 in Zone 3','Crown radius measured per tree'],'cc-boxes.jpg','Individual tree bounding boxes on the textured point cloud',1],
+ ['Biomass, carbon, uncertainty','DBH from height and crown (Jucker 2017), biomass from Chave (2014), then carbon and CO₂e. Monte Carlo propagated the errors.',['2,000 simulations per zone','Zone CVs 3.4–8.9%','Wood density tested 0.44–0.83 g cm⁻³'],'scatter.jpg','UAV vs field heights by density class']];
+let sSel=0;
+const drawS=()=>{
+ $('steps').innerHTML=ST.map((s,i)=>`<button class="step" type="button" role="tab" data-s="${i}" aria-selected="${i===sSel}"><i></i><span>${s[0]}</span></button>`).join('');
+ const s=ST[sSel];
+ $('stage').innerHTML=`<div><div class="num">Step ${sSel+1} of ${ST.length}</div><h3>${s[0]}</h3><p>${s[1]}</p><ul>${s[2].map(x=>`<li>${x}</li>`).join('')}</ul></div><button class="shot${s[5]?' r':''}" type="button" data-zoom="${s[3]}" data-cap="${s[4]}"><img src="${s[3]}" alt="${s[4]}"></button>`;
+ $('sprev').disabled=sSel===0;$('snext').disabled=sSel===ST.length-1;
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){sSel=+b.dataset.s;drawS()}});
+$('sprev').onclick=()=>{if(sSel>0){sSel--;drawS()}};
+$('snext').onclick=()=>{if(sSel<ST.length-1){sSel++;drawS()}};
+$('steps').addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&sSel<ST.length-1){sSel++;drawS();$('steps').children[sSel].focus()}if(e.key==='ArrowLeft'&&sSel>0){sSel--;drawS();$('steps').children[sSel].focus()}});
+drawS();
+
+/* zones */
+const Z=[
+ {k:'Zone 1 · Academic Area',s:'Zone 1',t:978,h:12.60,cr:3.42,d:20.79,c:88555.01,img:'chm-zone1.jpg',note:'Most trees, but the smallest stems: a younger, mixed population among buildings.'},
+ {k:'Zone 2 · Mess Area',s:'Zone 2',t:150,h:15.17,cr:3.19,d:22.55,c:19078.14,img:'chm-zone2.jpg',note:'Fewest trees but the tallest: open-grown trees that put growth into height, not girth.'},
+ {k:'Zone 3 · Botanical Garden',s:'Zone 3',t:476,h:13.75,cr:5.41,d:32.55,c:112603.17,img:'chm-zone3.jpg',note:'Mature, managed collection with the widest crowns and thickest stems: the largest carbon store.'}];
+let zSel=2;
+const drawZ=()=>{
+ const rho=+$('rho').value,f=Math.pow(rho/.6,.976);
+ $('rhoo').textContent=rho.toFixed(2)+' g cm⁻³';
+ $('zchips').innerHTML=Z.map((z,i)=>`<button class="chip" type="button" role="tab" data-z="${i}" aria-selected="${i===zSel}">${z.k}</button>`).join('');
+ const z=Z[zSel];
+ $('zimg').src=z.img;$('zimg').alt='DTM, DSM and CHM of '+z.k;$('zimgb').dataset.zoom=z.img;$('zimgb').dataset.cap='DTM, DSM and CHM, '+z.k;
+ $('zstats').innerHTML=[[z.t.toLocaleString('en'),'trees detected'],[z.h.toFixed(2)+' m','mean height'],[z.d.toFixed(2)+' cm','mean DBH'],[z.cr.toFixed(2)+' m','mean crown radius']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ const mx=Math.max(...Z.map(q=>q.c))*Math.pow(.83/.6,.976);
+ $('zbars').innerHTML=Z.map((q,i)=>`<div class="zbar${i===zSel?' on':''}"><span>${q.s}</span><div class="t"><div class="f" style="width:${q.c*f/mx*100}%"></div></div><span class="v">${fmt(q.c*f/1000,1)} t C</span></div>`).join('');
+ const tot=Z.reduce((a,q)=>a+q.c,0)*f/1000;
+ $('znote').textContent=`${z.note} All zones: ${fmt(tot,1)} t C (${fmt(tot*3.67,0)} t CO₂e) at ρ = ${rho.toFixed(2)}. The ranking holds across the whole density range.`;
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b){zSel=+b.dataset.z;drawZ()}});
+$('rho').addEventListener('input',drawZ);
+drawZ();
+
+
+/* techniques */
+const T=[
+ {k:'CANUPO classification',fig:[['canupo-plot.jpg','CANUPO classifier space: ground (blue) vs vegetation (red), with the trained decision boundary',0],['canupo-cloud.jpg','Classified cloud: red ground, green vegetation, blue unclassified',1]],
+  txt:'A multi-scale geometric classifier (Brodu & Lague 2012). Each point is described by how planar or 3D its neighbourhood looks at ten radii; an SVM trained on labelled points separates flat ground from irregular canopy.',
+  body:()=>`<div class="acc"><div><span>Ground</span><span class="t"><i style="width:92.53%;background:#3157d5"></i></span><b class="v">92.5%</b></div><div><span>Non-ground</span><span class="t"><i style="width:90.09%;background:var(--red)"></i></span><b class="v">90.1%</b></div></div><p class="cap">Correctly classified, 10,000 training points per class</p><div class="big2"><div><b>0.913</b><span>balanced accuracy</span></div><div><b>3.18</b><span>Fisher discriminant ratio</span></div></div><table class="kv"><tr><th>Scales</th><td>0.1 to 1.0 m, 10 radii</td></tr><tr><th>Classes</th><td>Ground (#10) vs non-ground (#20)</td></tr><tr><th>Weak spot</th><td>Shrub–ground transition and crowns touching buildings</td></tr></table>`},
+ {k:'TreeIso segmentation',fig:[['treeiso-height.jpg','Segmented canopy cloud coloured by height, Botanical Garden flight',1]],
+  txt:'A graph-based individual-tree isolator (Xi & Hopkinson 2022). It first cuts the cloud into branch-scale clusters in 3D, merges them into crowns in 2D, then attaches loose segments to their nearest stem.',
+  body:()=>`<table class="kv"><tr><th>1 · Initial 3D cut-pursuit</th><td>K = 5, λ = 1.0, decimation 0.2 m</td></tr><tr><th>2 · Interim 2D cut-pursuit</th><td>K = 10, λ = 20.0, max gap 2.0 m</td></tr><tr><th>3 · Global refinement</th><td>Vertical weight 0.5, height-to-length ratio 0.5</td></tr></table><p class="cap" style="margin-top:12px">λ was tuned over several runs by checking crown separation visually; other parameters kept at defaults.</p>`},
+ {k:'Connected Components',fig:[['cc-boxes.jpg','Individual trees after Connected Components, bounded on the textured point cloud',1]],
+  txt:'TreeIso can leave touching crowns joined. I flattened the cloud to the XY plane, labelled connected components, then restored Z, so trees that overlap vertically but have separate footprints split cleanly.',
+  body:()=>`<div class="big2"><div><b>1,604</b><span>trees detected in 3 zones</span></div><div><b>8</b><span>octree level</span></div></div><table class="kv"><tr><th>Min points per tree</th><td>100</td></tr><tr><th>Zone 1 · Academic</th><td>978 trees</td></tr><tr><th>Zone 2 · Mess</th><td>150 trees</td></tr><tr><th>Zone 3 · Botanical Garden</th><td>476 trees</td></tr></table>`},
+ {k:'Crowns and treetops',fig:[['crowns.jpg','Delineated crowns over the orthomosaic, Botanical Garden flight',0]],
+  txt:'Treetops were found with a local-maxima filter on the smoothed CHM, then checked against the orthomosaic to remove false detections from non-vegetation.',
+  body:()=>`<table class="kv"><tr><th>Window</th><td>Circular, 1–2 m radius</td></tr><tr><th>Height per tree</th><td>Highest CHM pixel inside the crown</td></tr><tr><th>Mean crown radius</th><td>3.42 m · 3.19 m · 5.41 m (Zones 1–3)</td></tr></table>`},
+ {k:'Point-cloud height check',fig:[['height-measure.jpg','Vertical height (ΔZ) measured directly in the dense point cloud',1]],
+  txt:'As a cross-check on the field laser distance meter, tree heights were also measured point-to-point inside the 3D cloud, reading the vertical component from treetop to ground.',
+  body:()=>`<div class="big2"><div><b>9.24 m</b><span>ΔZ for the tree shown</span></div><div><b>25</b><span>field-validated trees</span></div></div><table class="kv"><tr><th>Overall RMSE</th><td>1.52 m</td></tr><tr><th>Overall MAE</th><td>1.21 m</td></tr></table>`}];
+let tSel=0;
+const drawT=()=>{
+ $('tchips').innerHTML=T.map((t,i)=>`<button class="chip" type="button" role="tab" data-t="${i}" aria-selected="${i===tSel}">${t.k}</button>`).join('');
+ const t=T[tSel];
+ $('tech').innerHTML=`<div class="figcol">${t.fig.map(f=>`<figure style="margin:0"><button class="shot${f[2]?' r':''}" type="button" data-zoom="${f[0]}" data-cap="${f[1]}"><img src="${f[0]}" alt="${f[1]}"></button><figcaption class="cap">${f[1]}</figcaption></figure>`).join('')}</div><div><h3>${t.k}</h3><p>${t.txt}</p>${t.body()}</div>`;
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tSel=+b.dataset.t;drawT()}});
+drawT();
+/* gallery */
+const G=[['location.jpg','Study area: Central University of Punjab, Bathinda'],['zones.jpg','The three study zones'],['ndvi.jpg','NDVI density zoning: sparse to very dense'],['workflow.jpg','Methodological workflow'],['chm-zone1.jpg','DTM, DSM and CHM, Zone 1'],['chm-zone2.jpg','DTM, DSM and nDSM, Zone 2'],['chm-zone3.jpg','DTM, DSM and CHM, Zone 3'],['dod.jpg','DEM of difference, UAV vs GNSS'],['crowns.jpg','Delineated tree crowns over the orthomosaic, Botanical Garden'],['scatter.jpg','UAV vs field height by density class']];
+const g=$('gal');
+g.innerHTML=G.map(x=>`<figure><button type="button" data-zoom="${x[0]}" data-cap="${x[1]}"><img src="${x[0]}" alt="${x[1]}" loading="lazy"></button><figcaption class="cap">${x[1]}</figcaption></figure>`).join('');
+const step=d=>{const f=g.querySelector('figure');g.scrollBy({left:d*(f.offsetWidth+16),behavior:'smooth'})};
+$('gprev').onclick=()=>step(-1);$('gnext').onclick=()=>step(1);
+g.tabIndex=0;
+g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+}
+</script>
+
+</body></html>
