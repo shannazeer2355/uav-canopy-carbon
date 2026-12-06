@@ -372,7 +372,7 @@ calc();
 
 /* workflow stepper */
 const ST=[
- ['RTK multi-view flights','Three flights with nadir and oblique views so crown edges are seen from several angles. Trimble base station corrections fed the drone’s RTK module.',['100 m AGL, 85% / 75% overlap','Clear, low-wind pre-monsoon days (4–12 km/h)','Non-RTK flight flown too, for comparison'],'zones.jpg','Study zones within the campus'],
+ ['RTK multi-view flights','Three flights with nadir and oblique views so crown edges are seen from several angles. Trimble base station corrections fed the drone’s RTK module.',['100 m AGL, 85% / 75% overlap','Clear, low-wind pre-monsoon days (4–12 km/h)','Non-RTK flight flown too, for comparison'],'flightplan.jpg','Flight plan: image capture positions over the campus'],
  ['SfM reconstruction','Pix4Dmapper aligned and densified 3,821 calibrated images into a dense point cloud of the campus.',['Mean GSD 4.58 cm/pixel','Mean reprojection error 0.155 px','~74,000 key points per image'],'pointcloud.jpg','Merged dense point cloud',1],
  ['Vertical accuracy check','RTK and non-RTK elevation models were checked against 17 DGPS control points and a ~9,000-point topographic survey.',['RTK: 0.06–0.40 m from DGPS','Non-RTK: 4.59–6.13 m offset','RTK surface used for all heights'],'dod.jpg','DEM of difference, UAV vs GNSS'],
  ['Ground classification','CANUPO separated ground from vegetation and buildings using multi-scale geometry (0.1–1.0 m).',['Balanced accuracy 0.913','Fisher discriminant ratio 3.18','Errors concentrated at shrub–ground transition'],'canupo-cloud.jpg','CANUPO output: red ground, green vegetation, blue unclassified',1],
@@ -441,7 +441,7 @@ const drawT=()=>{
 document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tSel=+b.dataset.t;drawT()}});
 drawT();
 /* gallery */
-const G=[['location.jpg','Study area: Central University of Punjab, Bathinda'],['zones.jpg','The three study zones'],['ndvi.jpg','NDVI density zoning: sparse to very dense'],['workflow.jpg','Methodological workflow'],['chm-zone1.jpg','DTM, DSM and CHM, Zone 1'],['chm-zone2.jpg','DTM, DSM and nDSM, Zone 2'],['chm-zone3.jpg','DTM, DSM and CHM, Zone 3'],['dod.jpg','DEM of difference, UAV vs GNSS'],['crowns.jpg','Delineated tree crowns over the orthomosaic, Botanical Garden'],['scatter.jpg','UAV vs field height by density class']];
+const G=[['location.jpg','Study area: Central University of Punjab, Bathinda'],['zones.jpg','The three study zones'],['ndvi.jpg','NDVI density zoning: sparse to very dense'],['workflow.jpg','Methodological workflow'],['fieldwork.jpg','Field work: RTK drone flight, DGPS ground control and laser height measurement'],['chm-zone1.jpg','DTM, DSM and CHM, Zone 1'],['chm-zone2.jpg','DTM, DSM and nDSM, Zone 2'],['chm-zone3.jpg','DTM, DSM and CHM, Zone 3'],['dod.jpg','DEM of difference, UAV vs GNSS'],['crowns.jpg','Delineated tree crowns over the orthomosaic, Botanical Garden'],['scatter.jpg','UAV vs field height by density class']];
 const g=$('gal');
 g.innerHTML=G.map(x=>`<figure><button type="button" data-zoom="${x[0]}" data-cap="${x[1]}"><img src="${x[0]}" alt="${x[1]}" loading="lazy"></button><figcaption class="cap">${x[1]}</figcaption></figure>`).join('');
 const step=d=>{const f=g.querySelector('figure');g.scrollBy({left:d*(f.offsetWidth+16),behavior:'smooth'})};
